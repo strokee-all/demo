@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "InvoiceShield — Gmail Fraud Inspector",
+  "version": "0.1.0",
+  "description": "Flags suspicious emails, fake invoices, and payment diversion cues directly inside Gmail and syncs scans to your InvoiceShield dashboard.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://ais-dev-vhxfuuqg5pzvi7ozmsb5lu-967825065377.asia-southeast1.run.app/*",
+    "https://ais-pre-vhxfuuqg5pzvi7ozmsb5lu-967825065377.asia-southeast1.run.app/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "InvoiceShield",
+    "default_popup": "popup.html"
+  }
+}

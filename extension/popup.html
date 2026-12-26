@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InvoiceShield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">InvoiceShield</div>
+      <span class="sub">Gmail Inspector</span>
+    </header>
+
+    <main class="body">
+      <label class="toggle-row">
+        <span>Enable scanning on Gmail</span>
+        <input type="checkbox" id="enabledToggle" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Auto-run AI on flagged mail</span>
+        <input type="checkbox" id="autoAiToggle" />
+      </label>
+
+      <div class="field">
+        <label for="backendUrl">Dashboard backend URL</label>
+        <input
+          id="backendUrl"
+          type="url"
+          placeholder="https://your-invoiceshield-url"
+        />
+      </div>
+
+      <div class="btn-row">
+        <button id="saveBtn" type="button" class="btn">Save</button>
+        <button id="scanNowBtn" type="button" class="btn btn-primary">Scan Open Email</button>
+      </div>
+
+      <p id="statusText" class="status"></p>
+
+      <section class="recent">
+        <div class="recent-header">
+          <span>Recent scans</span>
+          <a id="openDashboard" href="#" target="_blank" rel="noopener noreferrer">Open Dashboard</a>
+        </div>
+        <ul id="recentList" class="recent-list"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
